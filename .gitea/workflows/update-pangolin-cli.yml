@@ -20,7 +20,8 @@ jobs:
 
     steps:
       - name: Check out tap
-        uses: https://gitea.com/actions/checkout@v4
+        # Gitea's built-in checkout needs no Node.js runtime in the container.
+        uses: builtin:checkout
         with:
           fetch-depth: 0
 
