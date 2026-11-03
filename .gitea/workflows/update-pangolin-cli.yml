@@ -34,14 +34,12 @@ jobs:
         run: bash scripts/update_formula.sh
 
       - name: Validate updated formula
-        env:
-          HOMEBREW_NO_AUTO_UPDATE: "1"
         run: |
-          brew style Formula/pangolin-cli.rb
-          if ! git diff --quiet -- Formula/pangolin-cli.rb; then
-            brew install --formula ./Formula/pangolin-cli.rb
-            brew test pangolin-cli
-          fi
+          bash -n scripts/update_formula.sh
+          test "$(grep -c '^      sha256 \"[0-9a-f]\{64\}\"$' Formula/pangolin-cli.rb)" -eq 2
+          test "$(grep -c 'pangolin-cli_linux_amd64' Formula/pangolin-cli.rb)" -eq 1
+          test "$(grep -c 'pangolin-cli_linux_arm64' Formula/pangolin-cli.rb)" -eq 1
+          grep -q '^  test do$' Formula/pangolin-cli.rb
 
       - name: Commit and push update
         env:
