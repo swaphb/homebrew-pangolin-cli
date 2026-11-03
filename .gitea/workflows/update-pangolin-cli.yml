@@ -20,10 +20,15 @@ jobs:
 
     steps:
       - name: Check out tap
-        # Gitea's built-in checkout needs no Node.js runtime in the container.
-        uses: builtin:checkout
-        with:
-          fetch-depth: 0
+        env:
+          GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}
+        run: |
+          branch="${GITHUB_REF_NAME:-main}"
+          git init .
+          git remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git"
+          git -c http.extraHeader="Authorization: Bearer ${GITEA_TOKEN}" \
+            fetch --no-tags origin "refs/heads/${branch}"
+          git checkout -B "${branch}" FETCH_HEAD
 
       - name: Check for a new stable release
         run: python3 scripts/update_formula.py
@@ -39,6 +44,8 @@ jobs:
           fi
 
       - name: Commit and push update
+        env:
+          GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}
         run: |
           if git diff --quiet -- Formula/pangolin-cli.rb; then
             echo "The formula is already current."
@@ -51,4 +58,5 @@ jobs:
           git config user.email "gitea-actions@users.noreply.local"
           git add Formula/pangolin-cli.rb
           git commit -m "pangolin-cli: update to ${version}"
-          git push origin HEAD
+          git -c http.extraHeader="Authorization: Bearer ${GITEA_TOKEN}" \
+            push origin HEAD
