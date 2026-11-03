@@ -31,7 +31,7 @@ jobs:
           git checkout -B "${branch}" FETCH_HEAD
 
       - name: Check for a new stable release
-        run: python3 scripts/update_formula.py
+        run: bash scripts/update_formula.sh
 
       - name: Validate updated formula
         env:
