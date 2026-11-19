@@ -1,18 +1,18 @@
 class PangolinCli < Formula
   desc "Official command-line client for Pangolin"
   homepage "https://github.com/fosrl/cli"
-  version "0.21.0"
+  version "0.22.0"
   depends_on :linux
 
   on_linux do
     on_intel do
-      url "https://github.com/fosrl/cli/releases/download/0.21.0/pangolin-cli_linux_amd64"
-      sha256 "c34937dc21f6e447e1023b5e5f36fb2266c997c3866e979a7cead23b4a3736c6"
+      url "https://github.com/fosrl/cli/releases/download/0.22.0/pangolin-cli_linux_amd64"
+      sha256 "882b09745cd53b3cb953242ed3a74d1517a21f40fb530a86befc45fe0bebfa77"
     end
 
     on_arm do
-      url "https://github.com/fosrl/cli/releases/download/0.21.0/pangolin-cli_linux_arm64"
-      sha256 "4dc81fd11076593452d39c2ce77ad9ba4767115557a012da03aed7450bf23039"
+      url "https://github.com/fosrl/cli/releases/download/0.22.0/pangolin-cli_linux_arm64"
+      sha256 "d3f9de117c52dc36ea6130d2e1d0ff5a325d81c4b22b4e2cf1a29f4d3b335209"
     end
   end
 
