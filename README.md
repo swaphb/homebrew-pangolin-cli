@@ -10,7 +10,7 @@ After publishing this directory as a GitHub repository named
 `homebrew-pangolin-cli`:
 
 ```sh
-brew tap YOUR_GITHUB_USER/pangolin-cli
+brew tap swaphb/pangolin-cli
 brew install pangolin-cli
 ```
 
